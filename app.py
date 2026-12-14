@@ -5,6 +5,12 @@ from flask import Flask, render_template, jsonify, request, send_from_directory
 app = Flask(__name__)
 
 GITHUB_USERNAME = "sonalkarna008-oss"
+@app.route("/images/<path:filename>")
+def public_images(filename):
+    images_dir = os.path.join(
+        app.root_path, "public", "images"
+    )
+    return send_from_directory(images_dir, filename)
 
 @app.route("/")
 def home():
