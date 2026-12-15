@@ -9,3 +9,4 @@ logo3.png
 !.env.example
 __pycache__/
 *.py[cod]
+.vercel/
